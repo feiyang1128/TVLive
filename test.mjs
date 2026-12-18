@@ -60,3 +60,14 @@ env.ADMIN_USERNAME='  '
 assert.equal((await api('/api/login',login)).status,200)
 console.log('PASS custom username / rename / fallback')
 console.log('PASS login / encryption / refresh / formats / revoke / logout')
+
+env.ADMIN_PASSWORD='x'
+assert.equal((await api('/api/login',{user:'admin',password:'x'})).status,200)
+env.ADMIN_PASSWORD=''
+assert.equal((await api('/api/login',{user:'admin',password:''})).status,503)
+env.ADMIN_PASSWORD=env.DATA_KEY
+assert.equal((await api('/api/config')).status,503)
+env.ADMIN_PASSWORD='short'
+env.DATA_KEY='short-key'
+assert.equal((await api('/api/config')).status,503)
+console.log('PASS short password / empty password / key restrictions')

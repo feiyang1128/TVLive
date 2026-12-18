@@ -80,7 +80,7 @@ export class Vault{
 async function route(req,env){
  const u=new URL(req.url),p=u.pathname
  if(!p.startsWith('/api/')&&!p.startsWith('/s/'))return env.ASSETS.fetch(req)
- if(!env.DATA_KEY||env.DATA_KEY.length<32||!env.ADMIN_PASSWORD||env.ADMIN_PASSWORD.length<16||env.ADMIN_PASSWORD===env.DATA_KEY)return error('请在 Workers 设置两个独立的机密 ADMIN_PASSWORD 和 DATA_KEY',503)
+ if(!env.DATA_KEY||env.DATA_KEY.length<32||!env.ADMIN_PASSWORD||env.ADMIN_PASSWORD===env.DATA_KEY)return error('请在 Workers 设置两个独立的机密 ADMIN_PASSWORD 和 DATA_KEY',503)
  const isFeed=feed.test(p)
  if(p.startsWith('/s/')&&!isFeed)return error('Not found',404)
  if((isFeed||p==='/api/config')?req.method!=='GET':req.method!=='POST')return error('方法不支持',405)

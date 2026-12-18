@@ -9,7 +9,7 @@
 <div class="row title"><div><small>LIVE &nbsp; / &nbsp; CONTROL</small><h1>我的频道库</h1></div><div class="row"><button id="check">刷新频道</button><button class="primary" id="add">＋ 添加来源</button></div></div>
 <div class="grid"><section><div class="stats"><div>启用来源<strong id="enabled">0</strong></div><div>频道<strong id="count">—</strong></div><div>播放线路<strong id="routes">—</strong></div></div>
 <div class="card"><div class="row"><h3>直播来源</h3><button id="bulk">批量导入</button></div><div id="list"></div></div>
-<div class="card"><div class="row"><h3>频道预览</h3><input id="query" placeholder="搜索频道或分组" aria-label="搜索频道或分组"></div><p id="note">点击「刷新频道」查看当前合并结果。</p><div id="channels"></div></div></section>
+<div class="card"><div class="row"><h3>频道预览</h3><input id="query" type="search" name="channel-filter" autocomplete="off" placeholder="搜索频道或分组" aria-label="搜索频道或分组"></div><p id="note">点击「刷新频道」查看当前合并结果。</p><div id="channels"></div></div></section>
 <aside><div class="card dark"><small>TV &nbsp; / &nbsp; 订阅</small><h2>一个直播入口</h2><p>每次电视重新请求时读取上游，保存来源后无需更换地址。</p>
 <label>订阅格式<select id="format"><option value="json">TVBox 完整直播配置</option><option value="groups">TVBox 直播列表（分组 JSON）</option><option value="m3u">M3U 列表</option><option value="txt">TXT 多线路列表</option></select></label>
 <p id="how"></p><button id="copy" class="primary">复制私人订阅地址</button><div class="row"><button id="rotate">更换链接</button><button id="revoke">停用订阅</button></div><p id="private">持有链接的人可以读取频道和播放地址。请勿公开分享。</p></div>

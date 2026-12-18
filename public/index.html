@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>直播聚合 · 私人频道库</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="row wrap"><div class="brand"><i><b></b></i>直播聚合</div><div class="row" id="account" hidden><span class="muted">管理员</span><button id="logout">退出登录</button></div></div></header>
+<main id="login" class="wrap">
+<div class="intro"><small>LIVE &nbsp; / &nbsp; 01</small><h1>把喜欢的频道<br>放在一起<span>。</span></h1><p>管理多份直播列表，让电视通过一个地址<br>获取最新频道和备用线路。</p>
+<div class="signal" aria-hidden="true"><div class="orb"></div><div class="wave"></div><div class="strip">01　　02　　03　　04　　05　　06　　07　　08</div></div></div>
+<form id="signin" class="card"><small>管理入口</small><h2>登录频道库</h2><label>管理员账号<input id="user" autocomplete="username" value="admin" required></label><label>密码<input id="password" type="password" autocomplete="current-password" required placeholder="输入管理员密码"></label><button class="primary">登录　→</button><p class="muted">仅限站点管理员。登录有效期为 1 小时。</p><p id="loginMsg" role="alert"></p></form></main>
+<main id="admin" class="wrap" hidden>
+<div class="row title"><div><small>LIVE &nbsp; / &nbsp; CONTROL</small><h1>我的频道库</h1></div><div class="row"><button id="check">刷新频道</button><button class="primary" id="add">＋ 添加来源</button></div></div>
+<div class="grid"><section><div class="stats"><div>启用来源<strong id="enabled">0</strong></div><div>频道<strong id="count">—</strong></div><div>播放线路<strong id="routes">—</strong></div></div>
+<div class="card"><div class="row"><h3>直播来源</h3><button id="bulk">批量导入</button></div><div id="list"></div></div>
+<div class="card"><div class="row"><h3>频道预览</h3><input id="query" placeholder="搜索频道或分组" aria-label="搜索频道或分组"></div><p id="note">点击「刷新频道」查看当前合并结果。</p><div id="channels"></div></div></section>
+<aside><div class="card dark"><small>TV &nbsp; / &nbsp; 订阅</small><h2>一个直播入口</h2><p>每次电视重新请求时读取上游，保存来源后无需更换地址。</p>
+<label>订阅格式<select id="format"><option value="json">TVBox 完整直播配置</option><option value="groups">TVBox 直播列表（分组 JSON）</option><option value="m3u">M3U 列表</option><option value="txt">TXT 多线路列表</option></select></label>
+<p id="how"></p><button id="copy" class="primary">复制私人订阅地址</button><div class="row"><button id="rotate">更换链接</button><button id="revoke">停用订阅</button></div><p id="private">持有链接的人可以读取频道和播放地址。请勿公开分享。</p></div>
+<div class="card"><h3>节目表</h3><label>XMLTV 地址（可选）<input type="password" autocomplete="off" id="epg" placeholder="https://…/epg.xml"></label><button id="saveEpg">保存节目表</button><p>保留列表中的台标和频道 ID，供支持 EPG 的播放器匹配。</p></div></aside></div>
+</main>
+<dialog id="modal"><form id="edit"><div class="row"><h2 id="heading"></h2><button id="close" type="button">关闭</button></div>
+<div id="single"><label>来源名称<input id="name" maxlength="100" placeholder="例如：家庭频道"></label><label>列表地址<input type="password" id="address" autocomplete="off" placeholder="HTTPS · M3U / TXT / JSON"></label><label>User-Agent（可选）<input id="ua" placeholder="上游指定的 UA"></label><label>读取列表用的请求头（JSON，可选）<textarea id="headers" spellcheck="false" placeholder='{"Referer":"https://example.com/"}'></textarea></label><p>仅 UA 传给播放器。Cookie 和授权头只用于获取可信列表，请检查目标域名。</p></div>
+<label id="multi">每行填写 名称,HTTPS 地址，或粘贴含 lives 的 TVBox JSON<textarea id="lines" spellcheck="false"></textarea></label>
+<p id="error" role="alert"></p><button class="primary">保存更改</button></form></dialog>
+<dialog id="linkBox"><div class="row"><h3>手动复制私人地址</h3><button id="dismiss">关闭</button></div><input id="link" readonly></dialog>
+<div id="toast" role="status" hidden></div></body></html>

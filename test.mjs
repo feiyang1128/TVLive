@@ -71,3 +71,18 @@ env.ADMIN_PASSWORD='short'
 env.DATA_KEY='short-key'
 assert.equal((await api('/api/config')).status,503)
 console.log('PASS short password / empty password / key restrictions')
+const first=sources[0]
+let calls=0
+global.fetch=async (url,options)=>{
+ assert.equal(options.redirect,'manual')
+ calls++
+ if(calls===1)return new Response(null,{status:302,headers:{Location:'/m/list.m3u'}})
+ return new Response('#EXTM3U\n#EXTINF:-1,Demo\nchannel.m3u8')
+}
+const result=await merge({sources:[first]})
+assert.equal(result.groups[0].channel[0].urls[0],'https://first.example.com/m/channel.m3u8')
+calls=0
+global.fetch=async()=>{calls++;return new Response(null,{status:302,headers:{Location:'https://other.example.com'}})}
+assert.match((await merge({sources:[first]})).stats[0].error,/跨域/)
+assert.equal(calls,1)
+console.log('PASS redirect checks')

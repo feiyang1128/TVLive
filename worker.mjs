@@ -44,16 +44,18 @@ export class Vault{
  const t=await req.text();if(enc.encode(t).length>65536)return error('配置超过 64 KB',413)
  try{body=JSON.parse(t)}catch{return error('无效请求')}
  }
+ const username=this.env.ADMIN_USERNAME?.trim()||'admin'
+ const sessionId=async token=>hex(await digest(JSON.stringify([token,username,this.env.ADMIN_PASSWORD])))
  if(path==='/api/login'){
  const ok=await equal(String(body.password||''),this.env.ADMIN_PASSWORD)
- if(!ok||body.user!=='admin')return error('账号或密码不正确',401)
+ if(!ok||typeof body.user!=='string'||body.user.trim()!==username)return error('账号或密码不正确',401)
  const token=rand()
- await this.db.put('session',{id:hex(await digest(token+this.env.ADMIN_PASSWORD)),until:Date.now()+3600000})
+ await this.db.put('session',{id:await sessionId(token),until:Date.now()+3600000})
  return response({ok:true},200,cookie(token,3600))
  }
  const sid=(req.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-session=([a-f0-9]{64})(?:;|$)/)?.[1]
  const session=await this.db.get('session')
- if(!sid||!session||session.until<=Date.now()||session.id!==hex(await digest(sid+this.env.ADMIN_PASSWORD)))return error('请重新登录',401)
+ if(!sid||!session||session.until<=Date.now()||session.id!==await sessionId(sid))return error('请重新登录',401)
  if(path==='/api/logout'){await this.db.delete('session');return response({},200,cookie('',0))}
  if(path==='/api/config')return response(await this.config())
  if(path==='/api/check'){

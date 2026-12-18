@@ -49,4 +49,14 @@ assert.equal((await api(feed+'json')).status,404)
 assert.equal((await api('/api/revoke',{revision:2})).status,200)
 assert.equal((await api('/s/'+updated.token+'.json')).status,404)
 await api('/api/logout',{});cookie=cookie1;assert.equal((await api('/api/config')).status,401)
+env.ADMIN_USERNAME='Owner'
+assert.equal((await api('/api/login',login)).status,401)
+assert.equal((await api('/api/login',{...login,user:'owner'})).status,401)
+assert.equal((await api('/api/login',{...login,user:' Owner '})).status,200)
+assert.deepEqual((await (await api('/api/config')).json()).sources,sources)
+env.ADMIN_USERNAME='NewName'
+assert.equal((await api('/api/config')).status,401)
+env.ADMIN_USERNAME='  '
+assert.equal((await api('/api/login',login)).status,200)
+console.log('PASS custom username / rename / fallback')
 console.log('PASS login / encryption / refresh / formats / revoke / logout')

@@ -15,8 +15,9 @@
 也可以通过 Cloudflare Workers Builds 连接独立仓库，用 npx wrangler@4 deploy 部署。在 Workers 的「设置 → 变量和机密」新增两个 Secret，保存并部署。不要把秘密写入普通变量、仓库、截图或聊天。
 
 - DATA_KEY 用密码管理器生成独立的 64 位随机十六进制字符串，并安全备份。切勿随意更改，丢失后将无法解密已有数据。密钥备份无法代替数据备份，另请安全保存原始订阅。
-- ADMIN_PASSWORD 是 admin 的登录密码，至少 16 个字符。推荐使用密码管理器生成独立的随机密码。重置该 Secret 即可令旧会话失效，不需要改 DATA_KEY。
-- 首次在 HTTPS 部署地址登录，账号 admin。新登录会使之前的会话失效，1 小时后过期。可用 Cloudflare Access 进一步保护管理页和 /api/*，注意给 /s/* 单独放行，否则电视会收到登录页。
+- ADMIN_USERNAME 可选。在 Workers 设置中添加同名变量或机密，或运行 npx wrangler@4 secret put ADMIN_USERNAME。未设置或仅含空格时默认使用 admin。账号区分大小写，忽略首尾空格。修改账号后请重新登录，原有数据和订阅地址不变。
+- ADMIN_PASSWORD 是管理员的登录密码，至少 16 个字符。推荐使用密码管理器生成独立的随机密码。重置该 Secret 即可令旧会话失效，不需要改 DATA_KEY。
+- 首次在 HTTPS 部署地址登录，输入设置的账号和密码。新登录会使之前的会话失效，1 小时后过期。可用 Cloudflare Access 进一步保护管理页和 /api/*，注意给 /s/* 单独放行，否则电视会收到登录页。
 - 日志或分析服务可能记录 URL。不要记录 /s/* 的路径、请求正文、Cookie 或密钥。本项目关闭 Workers Observability，不会自行打印这些数据。请检查账户级日志及外部代理配置。
 
 ## 使用
